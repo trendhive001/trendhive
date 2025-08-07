@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrendHive - GenZ Clothing</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f9f9f9;
+    }
+    header {
+      background: black;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 1.8em;
+      font-weight: bold;
+    }
+    nav {
+      background: #fff;
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    nav a {
+      text-decoration: none;
+      color: black;
+      font-weight: 500;
+    }
+    .hero {
+      background: url('https://images.unsplash.com/photo-1541099649105-f69ad21f3246') center/cover no-repeat;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+      font-size: 2em;
+      font-weight: bold;
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+    .product {
+      background: white;
+      padding: 10px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .product img {
+      max-width: 100%;
+      border-radius: 10px;
+    }
+    .product button {
+      background: black;
+      color: white;
+      border: none;
+      padding: 10px;
+      margin-top: 10px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #222;
+      color: #ccc;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <header>TrendHive</header>
+  <nav>
+    <a href="#men">Men</a>
+    <a href="#women">Women</a>
+    <a href="#cart">Cart</a>
+  </nav>
+
+  <section class="hero">
+    <div>Style Up with GenZ Vibes</div>
+  </section>
+
+  <section class="products" id="men">
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1618354691321-d57268e9a44b" alt="Men Shirt">
+      <h3>Oversized Shirt</h3>
+      <p>₹699</p>
+      <button onclick="addToCart('Oversized Shirt', 699)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1533321943447-d4fd215305ad" alt="Men Hoodie">
+      <h3>Street Hoodie</h3>
+      <p>₹999</p>
+      <button onclick="addToCart('Street Hoodie', 999)">Add to Cart</button>
+    </div>
+  </section>
+
+  <section class="products" id="women">
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1593032465171-b8d9d5ce2eab" alt="Women Top">
+      <h3>Crop Top</h3>
+      <p>₹499</p>
+      <button onclick="addToCart('Crop Top', 499)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1593032581946-3f217a8976a3" alt="Women Dress">
+      <h3>Chic Dress</h3>
+      <p>₹1,299</p>
+      <button onclick="addToCart('Chic Dress', 1299)">Add to Cart</button>
+    </div>
+  </section>
+
+  <section class="products" id="cart">
+    <h2 style="text-align:center">🛒 Your Cart</h2>
+    <ul id="cart-list" style="list-style:none; padding:0; text-align:center;"></ul>
+    <p style="text-align:center">Total: ₹<span id="total">0</span></p>
+    <div style="text-align:center">
+      <button onclick="checkout()">Proceed to Checkout</button>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 TrendHive. Made with ❤️ in India.
+  </footer>
+
+  <script>
+    let cart = [];
+    function addToCart(name, price) {
+      cart.push({ name, price });
+      alert(name + ' added to cart!');
+      updateCart();
+    }
+    function updateCart() {
+      let list = document.getElementById("cart-list");
+      let total = 0;
+      list.innerHTML = "";
+      cart.forEach(item => {
+        let li = document.createElement("li");
+        li.innerText = `${item.name} - ₹${item.price}`;
+        list.appendChild(li);
+        total += item.price;
+      });
+      document.getElementById("total").innerText = total;
+    }
+    function checkout() {
+      let message = "Order Summary:\n";
+      let total = 0;
+      cart.forEach(item => {
+        message += `- ${item.name}: ₹${item.price}\n`;
+        total += item.price;
+      });
+      message += `\nTotal: ₹${total}\n\nSend this message with your name and address to place order.`;
+      let whatsapp = `https://wa.me/918999085296?text=${encodeURIComponent(message)}`;
+      window.open(whatsapp, '_blank');
+    }
+  </script>
+</body>
+</html>
